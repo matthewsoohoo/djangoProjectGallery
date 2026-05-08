@@ -1,0 +1,70 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+{%  block page-title %}Home{% endblock %}
+{%  block content %}
+    {% if request.session.username %}
+
+  <div id = "upcoming-shifts">
+    <div class="myShifts" >
+      <h3 > My Upcoming Shifts</h3>
+      <h3 class="shift-info"> Wednesday, 8/9, 6-9, Gallery</h3>
+      <h3 class="shift-info"> Wednesday, 8/16, 6-9, Gallery</h3>
+      <h3 class="shift-info"> Wednesday, 8/23, 6-9, Gallery</h3>
+    </div>
+
+     <div class="todayShifts" >
+      <h3 > Today's Shifts</h3>
+      <h3 class="shift-info"> Jack, 11-3, Gallery</h3>
+      <h3 class="shift-info"> Kaladin, 3-6, Gallery</h3>
+      <h3 class="shift-info"> Bob, 6-9, Gallery</h3>
+     </div>
+
+    <div id="activity_log">
+        {% include "actions/action/feed.html" %}
+    </div>
+
+    {% else %}
+<div id="info-box">
+   <img src="{% static "img/PerspectiveLogo.jpg"%}" alt="logo">
+   <p>The mission of Perspective Gallery is to expand the
+      student’s conceptual world through art appreciation and to encourage patronage of the arts.
+      The Gallery organizes exhibits by local, national and international artists.
+      Through these exhibits and educational programming, the Gallery inspires active learning about art and provides
+      a conduit for dialogue on local and world issues. The Gallery supports the transdisciplinary educational goals of the
+      University to benefit students and members of the community.Even when we’re closed, exhibitions are visually available through
+      our perimeter windows, in front, and down the corridor along the side of the gallery.</p>
+  </div>
+  <div id = "hoursHeader">
+      <h1 > Upcoming Hours</h1>
+    </div>
+  <div id = "upcoming-shifts">
+
+
+    <div class="daysShifts" >
+      <h3 class="shift-info"> 8/9, 12-3, Gallery</h3>
+      <h3 class="shift-info"> 8/9, 3-6, Gallery</h3>
+      <h3 class="shift-info"> 8/9, 6-9, Gallery</h3>
+    </div>
+
+    <div class="daysShifts" >
+      <h3 class="shift-info"> 8/10, 12-3, Gallery</h3>
+      <h3 class="shift-info"> 8/10, 1-5, Farmer's market</h3>
+      <h3 class="shift-info"> 8/10, 3-6, Gallery</h3>
+      <h3 class="shift-info"> 8/10, 6-9, Gallery</h3>
+    </div>
+
+    <div class="daysShifts" >
+      <h3 class="shift-info"> 8/11, 12-3, Gallery</h3>
+      <h3 class="shift-info"> 8/11, 3-6, Gallery</h3>
+      <h3 class="shift-info"> 8/10, 5-8, Reception</h3>
+      <h3 class="shift-info"> 8/11, 6-9, Gallery</h3>
+    </div>
+
+  </div><!--shifts-->
+    {% endif %}
+
+
+
+
+  </div><!--upcoming shifts-->
+{% endblock %}

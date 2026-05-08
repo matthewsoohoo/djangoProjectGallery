@@ -1,0 +1,22 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %}Chat{% endblock %}
+{%  block content %}
+
+  <div id = "chatContainer">
+    <div class="chatMessage">
+      <p class="chatter">Jack</p>
+      <p class = chatCat>Shift Needs</p>
+      <p class="chatCont">I am going out of town on Thursday 7/14. I will need coverage for my 6-9 shift</p>
+      <button id = "reply">Reply</button>
+      <p class="chatTime">7/7 10:40 pm</p>
+    </div>
+
+
+    <form id="box-input">
+      <label> Type here
+        <textarea id="userInput" cols="100" rows="10"></textarea>
+      </label>
+    </form>
+    <button id="post">Post</button>
+  </div><!--table container-->
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %} Add {% endblock %}
+{%  block content %}
+
+      <div id = "inputs">
+      <p class="input-info">All forms are required, use 24 hour notation</p>
+{#          the list of inputs#}
+    <form id="line-inputs" action="{% url "gallery:galleryShiftAdd" %}" method="POST">
+        {% csrf_token %}
+
+      <label> Date
+        <input type = "date" id="date" class = "lines" name ="date" required>
+      </label>
+      <label> Start Time
+        <input type="number" id="startTime" class = "lines" name="startTime" required>
+      </label>
+      <label> End Time
+        <input type="number" id="endTime" name="endTime" class = "lines" required>
+      </label>
+      <label> Employee
+        <input type = "text" id="employee" name="employee" required>
+      </label>
+      <label> Students
+        <input type = "number" id="students" name="students" value="0" required>
+      </label>
+      <label> Non-Students
+        <input type = "number" id="nonStudents" value="0" name="nonStudents" required>
+      </label>
+      <label> Type
+        <input type = "text" id="type" value="Gallery" name="type" required>
+      </label>
+        <label> Comments
+      <textarea id = "comments" cols="30" rows="10" name="comm" required></textarea>
+    </label>
+        <input class = "addShift" type = "submit" value="Add Shift" placeholder="None"  >
+    </form>
+  </div><!--shift detail inputs-->
+
+
+{% endblock %}

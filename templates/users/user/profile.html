@@ -1,0 +1,51 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %}Profile for {{ user.username }}{% endblock %}
+{%  block content %}
+    <h2 id="section-heading">Profile for {{ user.username }}</h2>
+{#    the details for the user#}
+    <dl>
+        <dt>Username</dt>
+        <dd>{{ user.username }}</dd>
+        <dt>Email</dt>
+        <dd>{{ user.email }}</dd>
+        <dt>Role</dt>
+        <dd>{{ user.employee.role }}</dd>
+        <dt>Willing to do Art Outreach</dt>
+        <dd>{{ user.employee.art_outreach }}</dd>
+        <dt>Willing to do Receptions</dt>
+        <dd>{{ user.employee.reception }}</dd>
+    </dl>
+
+    {% if request.session.username == user.username or request.session.role == "admin" %}
+      <form action="{% url "users:profile" username=user.username %}"  method="POST">
+      {% csrf_token %}
+          <label> Email
+              <input type = "email" id="email" value="{{ user.email }}" name="email" required>
+          </label>
+          <label>Password
+              <input type="password" id="id_password" name="password">
+          </label>
+          <label> First Name
+              <input type = "text" id = "first_name" value="{{ user.first_name }}" name="first_name" required>
+          </label>
+          <label> Last Name
+              <input type = "text" id = "last_name" value="{{ user.last_name }}" name="last_name" required>
+          </label>
+{#          these should be autopoulated but I can't figure this out, one or both must be checked#}
+          <label> Art Outreach?
+              <input type="checkbox" id="art_outreach"  name="art_outreach" >
+          </label>
+          <label> Reception?
+              <input type="checkbox" id="reception"  name="reception">
+          </label>
+          <input class = "editProfile" type = "submit" value="Save Changes">
+    </form>
+            <input class ="checkProfile" type = "submit" value="check Changes">
+    {% endif %}
+
+    {#    activity log#}
+    <div id="activity_log">
+        {% include "actions/action/feed.html" %}
+    </div>
+
+{% endblock %}

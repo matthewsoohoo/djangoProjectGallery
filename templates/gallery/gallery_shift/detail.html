@@ -1,0 +1,50 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %}Details{% endblock %}
+{%  block content %}
+
+{#    the details #}
+  <div id="details">
+            <div class="listInfo">Date: {{ shift.date }}</div>
+            <div class="listInfo">Start Time: {{ shift.sTime }}</div>
+            <div class="listInfo">End Time: {{ shift.eTime }}</div>
+             {% if request.session.username %}
+            <div class="listInfo" id="employee">Employee: {{ shift.employee }}</div>
+            <div class="listInfo">Number Students: {{ shift.numS }}</div>
+            <div class="listInfo">Number Non-Students: {{ shift.numNS }}</div>
+            {% endif %}
+            <div class="listInfo">Shift Type: {{ shift.sType }}</div>
+         {% if request.session.username %}
+            <div class="listInfo">Comments: {{ shift.com }}</div>
+
+            <a class = "editShift" type = "button" href = "{% url "gallery:galleryShiftEdit" shiftId=shift.id %}" >Edit Shift</a>
+            <button class="takeShift" data-shift-id = "{{ shift.id }}" data-user="{{ request.session.username }}"  data-ajax-url = "{% url "gallery:take_shift" %}">Take Shift</button>
+         {% endif %}
+  </div><!--shift info-->
+{#    shows the tally counter buttons if logged in#}
+ {% if request.session.username %}
+  <div id="tallyCounters">
+    <div id = "Student-tally">
+        <h3>Students</h3>
+        <div class = "patronCount"> {{ shift.numS }}</div>
+        <button class = "tallyUp" type="button"  data-shift-id = "{{ shift.id }}" data-tally-type ="student"  data-ajax-url = "{% url "gallery:tally_up" %}">+</button>
+        <button class = "tallyDown" type="button" data-shift-id = "{{ shift.id }}"   >-</button>
+    </div>
+
+    <div id = "nonStudent-tally">
+        <h3>Non-Students</h3>
+        <div class = "patronCount" > {{ shift.numNS }}</div>
+        <button class = "tallyUp"  data-shift-id = "{{ shift.id }}" data-tally-type ="non-student"  data-ajax-url = "{% url "gallery:tally_up" %}">+</button>
+        <button class = "tallyDown"  data-shift-id = "{{ shift.id }}" >-</button>
+    </div>
+
+  {% endif %}
+  </div><!--tally section-->
+
+    <div id="comments">
+        {% include "comments/comment/comment_list.html" %}
+
+        Write a comment
+    <textarea id = "user_comment" cols="70" rows="5" name="user_comment"></textarea>
+    <button id="submit_user_comment" data-delete-url = "{% url "gallery:delete_comment" %}" data-edit-url = "{% url "gallery:edit_comment"%}" data-profile-url="{% url "users:profile" request.session.username %}" data-shift-id = "{{ shift.id }}" data-user="{{ request.session.username }}"  data-ajax-url = "{% url "gallery:add_comment" %}">Submit Comment</button>
+    </div>
+{% endblock %}

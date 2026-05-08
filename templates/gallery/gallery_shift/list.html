@@ -1,0 +1,53 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %} Shift List{% endblock %}
+{%  block content %}
+    <h3>Click on date to go to shift and employee name to see profile</h3>
+  <div id = "table">
+      <a href="{% url "gallery:galleryShiftList" sort_type="date" %}"><button class="sort-list" >Sort by Date</button></a>
+      <a href="{% url "gallery:galleryShiftList" sort_type="sType" %}"><button class="sort-list" >Sort by Shift Type</button></a>
+      <a href="{% url "gallery:galleryShiftList" sort_type="employee" %}"><button class="sort-list" >Sort by Employee</button></a>
+{#    only show the headers for categories that will be shown based on permissions#}
+    <div class="listShift">
+        <div class="listInfo" >Date</div>
+        <div class="listInfo" >Start Time</div>
+        <div class="listInfo" >End Time</div>
+        <div class="listInfo" >Employee</div>
+    {% if request.session.username %}
+        <div class="listInfo" ># Students</div>
+        <div class="listInfo" ># Non Students</div>
+        {% endif %}
+        <div class="listInfo" >Shift Type</div>
+     {% if request.session.username %}
+        <div class="listInfo">Comments</div>
+    {% endif %}
+    {#  create the list of shifts and show data based on permissions#}
+    </div>
+      {% for shift in shifts %}
+
+        <div class="listShift">
+        <a class="shiftLink" href="{% url "gallery:galleryShiftDetail" shift.id %}">
+            <div class="listInfo">{{ shift.date }}</div>
+        </a>
+            <div class="listInfo">{{ shift.sTime }}</div>
+            <div class="listInfo">{{ shift.eTime }}</div>
+
+                 <a class="userLink" href="{% url "users:profile" shift.employee%}">
+            <div class="listInfo">{{ shift.employee }}</div>
+                 </a>
+        {% if request.session.username %}
+            <div class="listInfo">{{ shift.numS }}</div>
+            <div class="listInfo">{{ shift.numNS }}</div>
+            {% endif %}
+            <div class="listInfo">{{ shift.sType }}</div>
+         {% if request.session.username %}
+            <div class="listInfo">{{ shift.com }}</div>
+        {% endif %}
+        </div>
+
+      {% endfor %}
+        {% if shifts.exists == False %}
+        	<p>No shifts exist</p>
+        {% endif %}
+
+  </div><!--table container-->
+{%  endblock %}

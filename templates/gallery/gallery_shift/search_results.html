@@ -1,0 +1,44 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %} Search Results{% endblock %}
+{%  block content %}
+    <h1> Search results for {{ searchList }}</h1>
+
+  <div id = "table">
+    <div class="listShift">
+{#    only show the headers for categories that will be shown based on permissions#}
+        <div class="listInfo">Date</div>
+        <div class="listInfo">Start Time</div>
+        <div class="listInfo">End Time</div>
+         {% if request.session.username %}
+        <div class="listInfo">Employee</div>
+        <div class="listInfo"># Students</div>
+        <div class="listInfo"># Non Students</div>
+        {% endif %}
+        <div class="listInfo">Shift Type</div>
+     {% if request.session.username %}
+        <div class="listInfo">Comments</div>
+    {% endif %}
+    </div>
+{#  create the list of shifts and show data based on permissions#}
+      {% for shift in shifts %}
+          <a class="shiftLink" href="{% url "gallery:galleryShiftDetail" shift.id %}">
+        <div class="listShift">
+            <div class="listInfo">{{ shift.date }}</div>
+            <div class="listInfo">{{ shift.sTime }}</div>
+            <div class="listInfo">{{ shift.eTime }}</div>
+             {% if request.session.username %}
+            <div class="listInfo">{{ shift.employee }}</div>
+            <div class="listInfo">{{ shift.numS }}</div>
+            <div class="listInfo">{{ shift.numNS }}</div>
+            {% endif %}
+            <div class="listInfo">{{ shift.sType }}</div>
+         {% if request.session.username %}
+            <div class="listInfo">{{ shift.com }}</div>
+        {% endif %}
+        </div>
+          </a>
+      {% endfor %}
+
+
+  </div><!--table container-->
+{%  endblock %}

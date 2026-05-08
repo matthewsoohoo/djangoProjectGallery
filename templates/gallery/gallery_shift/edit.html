@@ -1,0 +1,68 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %} Edit {% endblock %}
+{%  block content %}
+{#    show the preexisting content#}
+    <div class="listShift">
+            <div class="listInfo">{{ shift.date }}</div>
+            <div class="listInfo">{{ shift.sTime }}</div>
+            <div class="listInfo">{{ shift.eTime }}</div>
+            <div class="listInfo">{{ shift.employee }}</div>
+            <div class="listInfo">{{ shift.numS }}</div>
+            <div class="listInfo">{{ shift.numNS }}</div>
+            <div class="listInfo">{{ shift.sType }}</div>
+            <div class="listInfo">{{ shift.com }}</div>
+        </div>
+
+
+{#The inputs to input the data for the fields to modify#}
+      <div id = "inputs">
+      <p class="input-info">Only modify needed fields, use 24 hour notation</p>
+    <form id="line-inputs"  action="{% url "gallery:galleryShiftEdit" shiftId=shift.id %}"  method="POST" >
+        {% csrf_token %}
+{#<label> Date#}
+{#    I tried, I literally have no clue how to autopopulate this so I just don't#}
+{#        have this editable also, probably not necessary #}
+{#        <input type = "date" id="date" class = "lines" value="{{ shift.date }}" name ="date">#}
+{#      </label>#}
+      <label> Start Time
+        <input type="number" id="startTime" class = "lines" value="{{ shift.sTime }}" name="startTime">
+      </label>
+      <label> End Time
+        <input type="number" id="endTime" name="endTime" value="{{ shift.eTime }}" class = "lines">
+      </label>
+      <label> Employee
+        <input type = "text" id="employee" value="{{ shift.employee }}" name="employee">
+      </label>
+      <label> Students
+        <input type = "number" id="students" name="students" value="{{ shift.numS }}">
+      </label>
+      <label> Non-Students
+        <input type = "number" id="nonStudents" value={{ shift.numNS }} name="nonStudents">
+      </label>
+      <label> Type
+        <input type = "text" id="type" value="{{ shift.sType }}" name="type">
+      </label>
+        <label id = "comments"> Comments
+      <textarea id = "comments" cols="30" rows="10" name="comm"> {{ shift.com }} </textarea>
+    </label>
+        <input class = "editShift" type = "submit" value="Save Changes">
+    </form>
+  </div><!--shift detail inputs-->
+
+{#buttons for edit and delete#}
+        <div class="addEditButtons">
+    <input class = "editShift" type = "submit" value="Check for errors">
+        {% if request.session.role == "admin" %}
+            <form class="deleteButton" action="{% url "gallery:delete_shift" %}" method="POST" >
+                {% csrf_token %}
+                <input type="hidden" name="id" value= {{ shift.id }} >
+                <input class = "deleteShift" type = "submit" value="Delete Shift">
+                {% endif %}
+            </form>
+
+        </div><!--add/delete/save buttons-->
+
+
+
+
+{% endblock %}

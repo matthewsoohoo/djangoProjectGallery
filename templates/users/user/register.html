@@ -1,0 +1,30 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %} Register {% endblock %}
+{%  block content %}
+
+      <div id = "inputs">
+          <p class="input-info">All forms are required</p>
+{#          the list of inputs#}
+    <form id="line-inputs" action="{% url "users:register" %}" method="POST">
+        {% csrf_token %}
+
+
+      <label> Username
+        <input type = "text" id="register-username" name="username" required>
+      </label>
+      <label> Password
+        <input type = "password" id="register-password" name="password"  required>
+      </label>
+      <label> Email
+        <input type = "email" id="register-email" name="email" required>
+      </label>
+        <label>Admin?
+            <input type="checkbox" id="register-role" name="role">
+        </label>
+
+        <input class = "addShift" type = "submit" value="Register" placeholder="None"  >
+    </form>
+  </div><!--shift detail inputs-->
+
+
+{% endblock %}

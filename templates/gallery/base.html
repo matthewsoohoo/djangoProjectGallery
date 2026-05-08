@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perspective Gallery Info System | {% block page-title %}{% endblock %}</title>
+<link rel="stylesheet" href= "{% static "css/global.css"%}">
+  <script src="{% static "js/jquery-3.7.1.js" %}"></script>
+<script src= "{% static "js/scripts.js"%}" ></script>
+</head>
+<body>
+
+<div id="header">
+  <div id = "title-box">
+      <img src = "{% static "img/artOutreach.png"%}" alt = "logo">
+      <h1> Perspective Gallery Info System</h1>
+  </div> <!-- title box-->
+
+    {% if request.session.username %}
+      <div id ="login-box">
+    <p> Hello {{ request.session.username }}<br>
+    <a href="{% url 'users:logout' %}"> log out </a></p>
+  </div> <!--login box-->
+
+    {% else %}
+  <form id = "login-box" action="{% url "users:login" %}" method="POST">
+      {% csrf_token %}
+      <input type = "text" name="username" placeholder="Username">
+      <input type = "password" name="password" placeholder="Password">
+      <input type = "submit" value="Log in">
+  </form><!--login area-->
+
+{% endif %}
+
+  <ul id="primary-nav">
+    <li><a  href="{% url "gallery:home" %}">  Home</a></li>
+    <li><a  href="{% url "gallery:galleryShiftList" sort_type="date"%}" > List</a></li>
+{#    <li><a  href="{% url "gallery:galleryShiftDetail" shiftId=1 %}"> Details</a></li>#}
+      {% if request.session.username %}
+{#    <li><a  href="{% url "gallery:galleryShiftEdit" shiftId=1 %}"> Edit</a></li>#}
+          <li><a  href="{% url "gallery:galleryShiftAdd"%}"> Add</a></li>
+    <li><a  href="{% url "gallery:chat" %}"> Chat</a></li>
+      {% endif %}
+  {% if request.session.role == "admin" %}
+  <li><a  href="{% url "gallery:admin" %}"> Admin</a></li>
+  {% endif %}
+  </ul><!--nav menu-->
+
+{#search bar for shifts#}
+  <div id = "searchBar">
+    <form action="{% url "gallery:search_results"%}" method="get">
+      <label > Search by Employee
+        <input type="text" name = "searchList" >
+      </label>
+      <input type="submit" name="submit" value="Go">
+    </form>
+  </div>
+
+{#     code for displaying messages from django#}
+    {% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}Important: {% endif %}
+        {{ message }}
+    </li>
+    {% endfor %}
+</ul>
+
+{% endif %}
+</div><!--header-->
+
+<div id="content">
+
+    {% block content %}  {% endblock %}
+
+</div><!--content-->
+
+<div id="footer">
+  <div>
+    <p><a href="./home.html">Home</a> | <a href="./list.html">List</a> | <a href="./detail.html">Details</a>
+       {% if request.session.username %} | <a href="./addEdit.html">Add/Edit</a> | <a href="./chat.html">Chat</a> {% endif %} | <a href="#">Help</a> | <a href="#">Feedback</a></p>
+  </div>
+</div><!--footer-->
+
+</body><!--end-->

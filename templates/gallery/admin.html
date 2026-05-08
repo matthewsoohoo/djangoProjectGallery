@@ -1,0 +1,33 @@
+{% extends "gallery/base.html" %}
+{%  block page-title %}Chat{% endblock %}
+{%  block content %}
+
+
+    <div id = "admin_tools">
+      <a href="{% url 'users:register' %}">Add new user </a>
+    </div><!--shift detail inputs-->
+{#    activity log#}
+    <div id="activity_log">
+        {% include "actions/action/feed.html" %}
+    </div>
+
+    <div id="table">
+        <div class="listShift">
+            <div class="listInfo">Username</div>
+            <div class="listInfo">Email</div>
+            <div class="listInfo">Role</div>
+            <div class="listInfo">Change Role to Admin/Regular</div>
+        </div>
+     {% for user in users %}
+        <div class="listShift">
+            <div class="listInfo">{{ user.username }}</div>
+            <div class="listInfo">{{ user.email }}</div>
+            <div id = "role" class="listInfo">{{ user.employee.role }}</div>
+            <button class="change-role" data-user="{{ user.id }}"  data-ajax-url = "{% url "gallery:change_role" %}">Change Role</button>
+        </div>
+      {% endfor %}
+    </div>
+
+
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<script src="{% static "js/jquery-3.7.1.js" %}"></script>
+<script src= "{% static "js/scripts.js"%}" ></script>
+<h3>Comments</h3>
+
+<ul class="comments_list">
+{% for comment in comments %}
+
+    <li class="comment">
+        <textarea id="comment_text">{{ comment.text }}</textarea>
+        <a href="{% url "users:profile" comment.user.username %}">Submitted by: {{ comment.user.username }}</a>
+        At: {{ comment.date }}
+        {% if request.session.username == comment.user.username or request.session.role == "admin" %}
+        <button id="edit_user_comment" data-current-user ="{{ request.session.username }}" data-comment-id = "{{ comment.id }}"  data-ajax-url = "{% url "gallery:edit_comment" %}">Edit Comment</button>
+        <button id="delete_user_comment" data-current-user ="{{ request.session.username }}" data-comment-id = "{{ comment.id }}"  data-ajax-url = "{% url "gallery:delete_comment" %}">Delete Comment</button>
+        {% endif %}
+    </li>
+
+    {% empty %}
+        <li>No comments yet.</li>
+{% endfor %}
+</ul>
+
+

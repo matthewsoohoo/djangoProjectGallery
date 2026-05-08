@@ -1,0 +1,15 @@
+<h3>Recent Activity</h3>
+
+<ul>
+{% for comment in comments %}
+
+    <li>
+        <p class = comment_text>hi</p>
+        <a href="{% url "users:profile" comment.user.username %}">By {{ action.user.username }}</a>
+        {{ action.verb }}
+    </li>
+
+    {% empty %}
+        <li>No activity yet.</li>
+{% endfor %}
+</ul>
